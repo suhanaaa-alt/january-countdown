@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You</title>
+  <style>
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Happy Birthday ??</h1>
+    <p>
+      I’m really proud of you — your effort,<br>
+      your calm, and the way you treat me.
+    </p>
+    <p>
+      Watching you chase cricket inspires me.<br>
+      I’ll always be rooting for you.
+    </p>
+    <p>
+      Thank you for being funny, loving,<br>
+      and patient — especially with me.
+    </p>
+    <p><strong>— always on your side</strong></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+// ?? PASSWORD
+const correctPassword = "22.02"; // CHANGE THIS
+
+// ?? NOTES
+const notes = [
+  "January starts, and I already feel grateful that you’re in my life.",
+  "You always care for me, even on days I’m a little too much.",
+  "I really admire how calm you stay, especially with me.",
+  "You make me feel looked after, not controlled.",
+  "you're my rohit sharma, and i'm ritika sajdeh.",
+  "I notice how loving you are, even in small ways.",
+  "Being with you feels like the best gift ever.",
+  "i cant thank you enough for loving me so calmly .",
+  "i'm always gonna be there for you, okay?.",
+  "I feel safe being myself around you.",
+  "baby i love you more than you will ever know,my piyushi.",
+  "I’m proud of the person you already are.",
+  "You’ve been patient with me in ways I won’t forget.",
+  "Every time we meet, I leave happier.",
+  "it's either you,or no one.",
+  "i hope we're together in every universe.",
+  "ik you're gonna be a great cricketer in the future.",
+  "I’m really proud of you for chasing cricket.",
+  "Your dedication inspires me.",
+  "babyyyyyyyy onl;y a few days left and i'm more excited than you, my love .",
+  "You make me laugh when I need it most.",
+  "Time with you is one of the best parts of my life.",
+  "I appreciate how loving you are.",
+  "i love you to the moon and back my piyushi.",
+  "i'm not sure how will this happen but i'll kiss you 19 times lessgoooo.",
+  "tysm for coming in my life babeeeee.",
+  "ik we're too serious abt each other, it just makes me feel so great.",
+  "it'll be almost 4 years of our togetherness jaannnnn.",
+  "Almost your day. I hope you feel proud of yourself babeee.",
+  "Happy Birthday piyushiiiiiieee and happy 4 years of togetherness to us my love"
+];
+
+// ?? DATES (CHANGE YEAR IF NEEDED)
+const startDate = new Date("2026-01-01");
+const endDate = new Date("2026-01-30");
+const today = new Date();
+
+// ?? UNLOCK FUNCTION
+function unlock() {
+  const input = document.getElementById("password-input").value;
+  if (input === correctPassword) {
+    document.getElementById("lock-screen").style.display = "none";
+    document.getElementById("main-content").style.display = "block";
+  } else {
+    document.getElementById("error").textContent = "Try again.";
+  }
+}
+
+// ?? DAY CALCULATIONS
+const dayDiff = Math.floor(
+  (today - startDate) / (1000 * 60 * 60 * 24)
+);
+
+const countdownDays = Math.ceil(
+  (endDate - today) / (1000 * 60 * 60 * 24)
+);
+
+const countdown = document.getElementById("countdown");
+const title = document.getElementById("day-title");
+const note = document.getElementById("note-text");
+
+// ?? LOGIC
+if (today < startDate) {
+  countdown.textContent = "The countdown begins soon…";
+  title.textContent = "Not yet";
+  note.textContent = "Come back on January 1st.";
+} 
+else if (today > endDate) {
+  countdown.textContent = "January has passed ??";
+  title.textContent = "Always";
+  note.textContent = "This month was for you.";
+} 
+else {
+  countdown.textContent = `${countdownDays} days to go`;
+  title.textContent = `Day ${dayDiff + 1}`;
+  note.textContent = notes[dayDiff];
+
+  // ?? FINAL DAY SURPRISE
+  if (dayDiff === 29) {
+    title.textContent = "Piyushiie Day";
+    note.innerHTML = `
+      Today isn’t just another note.<br><br>
+      <button onclick="window.location.href='final.html'">
+        Open this
+      </button>
+    `;
+  }
+}
